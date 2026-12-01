@@ -82,5 +82,5 @@ export const serviceOptions: readonly string[] = [
 
 export const serviceAreas = [
   'Phoenix', 'Scottsdale', 'Tempe', 'Chandler', 'Gilbert', 'Fountain Hills',
-  'Cave Creek', 'Carefree', 'Payson', 'Maricopa', 'Casa Grande',
+  'Cave Creek', 'Maricopa', 'Casa Grande',
 ] as const;
