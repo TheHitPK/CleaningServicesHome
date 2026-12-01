@@ -283,7 +283,7 @@ export const footer = {
   quickLinksTitle: 'Quick Links',
   servicesTitle: 'Our Services',
   areasTitle: 'Service Areas',
-  areasText: 'Phoenix, Scottsdale, Tempe, Chandler, Gilbert, Fountain Hills, Cave Creek, Carefree, Payson, Maricopa & Casa Grande, Arizona.',
+  areasText: 'Phoenix, Scottsdale, Tempe, Chandler, Gilbert, Fountain Hills, Cave Creek, Maricopa & Casa Grande, Arizona.',
   bottomNote: 'Website design concept · Not a published business site',
   // Footer actual de la home y de las páginas internas
   pagesTitle: 'Pages',
