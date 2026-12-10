@@ -1,40 +1,63 @@
 ---
-// Formulario de contacto en 2 columnas.
+// Contact: panel con foto del equipo + título y datos de confianza (izquierda) y formulario (derecha).
+// En computadora no se muestra nada de llamadas; en pantallas táctiles aparecen Call now / Send a text.
+import { Image } from 'astro:assets';
+import photo from '../../assets/images/services/residential/living-room-mopping.jpg';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Button from '../ui/Button.astro';
 import Field from '../ui/Field.astro';
 import Honeypot from '../ui/Honeypot.astro';
-import { site, serviceOptions, sms, tel } from '../../data/site';
-import { contact, formErrors } from '../../data/content';
+import Icon from '../icons/Icon.astro';
+import { serviceOptions, sms, tel } from '../../data/site';
+import { contact, trust, formErrors } from '../../data/content';
+
+// Mismos datos confirmados de la franja de confianza, sin el de llamadas
+const highlights = trust.items.filter((t) => !('touchOnly' in t && t.touchOnly));
 ---
 <section class="section" id="contact" aria-labelledby="contact-title">
-  <div class="container-site grid scroll-mt-(--header-h) gap-12 md:grid-cols-2 md:gap-16" id="quote">
-    <div class="grid content-center justify-items-start">
-      <SectionHeading eyebrow={contact.eyebrow} title={contact.title} lead={contact.lead} id="contact-title" class="mb-8!" />
-      <div class="flex w-full flex-wrap gap-3 max-sm:[&>*]:basis-full">
-        <Button variant="secondary" href={tel} iconStart="phone">Call now</Button>
-        <!-- En computadora no hay app de SMS: el botón solo se muestra en pantallas táctiles -->
-        <Button href={sms()} iconStart="message" class="pointer-fine:hidden">Send a text</Button>
+  <div class="container-site grid scroll-mt-(--header-h) gap-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-10" id="quote">
+    <div class="grid content-start gap-6 lg:content-stretch">
+      <div class="on-dark relative isolate flex min-h-[420px] flex-col justify-end overflow-hidden rounded-lg p-8 text-white md:p-10">
+        <Image
+          src={photo} alt="Cleaning 4 You team member mopping a living room"
+          widths={[480, 720, 960]} sizes="(min-width: 960px) 520px, 100vw"
+          loading="lazy" decoding="async" quality={65}
+          class="absolute inset-0 -z-10 size-full object-cover object-[center_35%]"
+        />
+        <div class="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(19_47_86/.95)_15%,rgb(23_58_90/.55)_55%,rgb(23_58_90/.05))]" aria-hidden="true"></div>
+        <SectionHeading eyebrow={contact.eyebrow} title={contact.title} lead={contact.lead} dark id="contact-title" class="mb-6!" />
+        <ul class="grid gap-3">
+          {highlights.map((h) => (
+            <li class="flex items-center gap-3 text-[.9375rem]">
+              <span class="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-primary"><Icon name="check-small" size={16} /></span>
+              <span><strong class="font-semibold">{h.value}</strong> <span class="text-white/80">{h.label}</span></span>
+            </li>
+          ))}
+        </ul>
       </div>
-      <p class="mt-8 grid gap-1">
-        <a class="font-display text-2xl leading-tight font-extrabold text-primary hover:text-deep" href={tel}>{site.phone.display}</a>
-        <span class="text-muted">Call or text us</span>
-      </p>
+      <!-- Solo en pantallas táctiles (celular/tablet): llamar o mandar SMS -->
+      <div class="flex w-full flex-wrap gap-3 pointer-fine:hidden max-sm:[&>*]:basis-full">
+        <Button variant="secondary" href={tel} iconStart="phone">Call now</Button>
+        <Button href={sms()} iconStart="message">Send a text</Button>
+      </div>
     </div>
 
-    <form id="quote-form" class="relative grid gap-5 rounded-lg border border-line bg-soft px-6 py-8 md:p-10" data-sms-form data-form-source="Contact form" aria-label="Quote request" novalidate>
-      <Field onSoft id="ct-name" name="name" label="Your name" placeholder="Full name" required autocomplete="name" error={formErrors.name} />
+    <form id="quote-form" class="relative grid content-start gap-5 rounded-lg border border-line bg-soft px-6 py-8 sm:grid-cols-2 md:p-10" data-sms-form data-form-source="Contact form" aria-label="Quote request" novalidate>
+      <p class="font-display text-h3 font-bold text-primary sm:col-span-2">{contact.formTitle}</p>
+      <Field onSoft id="ct-name" name="name" label="Your name" placeholder="Full name" required autocomplete="name" error={formErrors.name} class="sm:col-span-2" />
       <Field onSoft id="ct-phone" name="phone" label="Phone number" type="tel" inputmode="tel" placeholder="Your phone number" required minlength={10} maxlength={20} autocomplete="tel" error={formErrors.phone} />
       <Field onSoft id="ct-email" name="email" label="Email (optional)" type="email" inputmode="email" placeholder="name@example.com" autocomplete="email" error={formErrors.email} />
-      <Field onSoft id="ct-zip" name="zip" label="ZIP code" inputmode="numeric" pattern="[0-9]{5}" maxlength={5} placeholder="Your Arizona ZIP code" required autocomplete="postal-code" error={formErrors.zip} />
+      <Field onSoft id="ct-zip" name="zip" label="ZIP code" inputmode="numeric" pattern="[0-9]{5}" maxlength={5} placeholder="Arizona ZIP code" required autocomplete="postal-code" error={formErrors.zip} />
       <Field onSoft id="ct-service" name="service" label="Cleaning service" as="select" options={serviceOptions} />
-      <Field onSoft id="ct-details" name="details" label="Project details (optional)" as="textarea" placeholder="Tell us a little about your space" maxlength={500} />
+      <Field onSoft id="ct-details" name="details" label="Project details (optional)" as="textarea" placeholder="Tell us a little about your space" maxlength={500} class="sm:col-span-2" />
       <Honeypot id="ct-website" />
-      <Button type="submit" block icon="arrow-up-right">
-        <span class="pointer-coarse:hidden">{contact.submit}</span><span class="hidden pointer-coarse:inline">{contact.submitMobile}</span>
-      </Button>
-      <p class="text-sm data-[tone=error]:text-error data-[tone=info]:text-deep empty:hidden" role="status" aria-live="polite" tabindex="-1" data-form-status></p>
-      <p class="text-[.8125rem] leading-normal text-muted">{contact.note}</p>
+      <div class="sm:col-span-2">
+        <Button type="submit" block icon="arrow-up-right">
+          <span class="pointer-coarse:hidden">{contact.submit}</span><span class="hidden pointer-coarse:inline">{contact.submitMobile}</span>
+        </Button>
+      </div>
+      <p class="text-sm data-[tone=error]:text-error data-[tone=info]:text-deep empty:hidden sm:col-span-2" role="status" aria-live="polite" tabindex="-1" data-form-status></p>
+      <p class="text-[.8125rem] leading-normal text-muted sm:col-span-2">{contact.note}</p>
     </form>
   </div>
 </section>
