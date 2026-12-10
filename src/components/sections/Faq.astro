@@ -10,10 +10,14 @@ import { faq } from '../../data/content';
     <SectionHeading eyebrow={faq.eyebrow} title={faq.title} id="faq-title" class="mb-0!" />
     <div class="divide-y divide-line border-y border-line">
       {faq.items.map((item, i) => (
-        <details class="group/faq" open={i === 0}>
+        <details
+          name="faq-accordion"
+          class="group/faq [interpolate-size:allow-keywords] [&::details-content]:block [&::details-content]:h-0 [&::details-content]:overflow-hidden [&::details-content]:opacity-0 [&::details-content]:transition-[height,opacity,content-visibility] [&::details-content]:duration-300 [&::details-content]:ease-out [&::details-content]:[transition-behavior:allow-discrete] open:[&::details-content]:h-auto open:[&::details-content]:opacity-100"
+          open={i === 0}
+        >
           <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-[1.0625rem] font-bold text-primary [&::-webkit-details-marker]:hidden">
             {item.q}
-            <Icon name="arrow" size={18} class="shrink-0 rotate-90 text-deep transition-transform group-open/faq:-rotate-90" />
+            <Icon name="arrow" size={18} class="shrink-0 rotate-90 text-deep transition-transform duration-300 group-open/faq:-rotate-90" />
           </summary>
           {item.a
             ? <p class="max-w-[64ch] pb-5">{item.a}</p>

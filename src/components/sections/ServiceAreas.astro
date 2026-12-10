@@ -1,11 +1,24 @@
 ---
-// Banda navy de ciudades (chips).
+// Where we work — banda navy de ciudades (chips) sobre el mapa del área metropolitana de Phoenix,
+// con el mismo degradado azul que How it works.
+// El mapa es una captura de Google Maps: lleva su crédito (condiciones de uso de Google).
+import { Image } from 'astro:assets';
+import mapImg from '../../assets/images/services/areas/phoenix-metro-map.jpg';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Icon from '../icons/Icon.astro';
 import { serviceAreas, sms } from '../../data/site';
 import { areas } from '../../data/content';
 ---
-<section class="on-dark section bg-band text-white" id="service-areas" aria-labelledby="areas-title">
+<section class="on-dark section relative isolate overflow-hidden bg-primary text-white" id="service-areas" aria-labelledby="areas-title">
+  <div class="absolute inset-0 -z-10" aria-hidden="true">
+    <Image
+      src={mapImg} alt="" widths={[640, 1024, 1600]} sizes="100vw"
+      loading="lazy" decoding="async" quality={60}
+      class="size-full object-cover object-center"
+    />
+    <div class="absolute inset-0 bg-[linear-gradient(90deg,rgb(19_47_86/.9),rgb(23_58_90/.82))]"></div>
+  </div>
+
   <div class="container-site">
     <SectionHeading eyebrow={areas.eyebrow} title={areas.title} lead={areas.lead} layout="centered" dark id="areas-title" />
     <ul class="mx-auto flex max-w-[960px] flex-wrap justify-center gap-3">
@@ -13,7 +26,7 @@ import { areas } from '../../data/content';
         <li>
           <!-- Chip accionable: pregunta por servicio en esa ciudad (en escritorio precarga el formulario) -->
           <a
-            class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/35 bg-white/6 px-5 text-[.9375rem] transition-colors hover:border-white/70 hover:bg-white/14"
+            class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/35 bg-primary/40 px-5 text-[.9375rem] backdrop-blur-xs transition-colors hover:border-white/70 hover:bg-white/14"
             href={sms(`Hi Cleaning 4 You! Do you service ${city}? I'd like a quote.`)}
             data-prefill={`City: ${city}`}
           >
@@ -23,4 +36,5 @@ import { areas } from '../../data/content';
       ))}
     </ul>
   </div>
+  <p class="absolute right-3 bottom-2 text-[.625rem] text-white/45">{areas.mapCredit}</p>
 </section>

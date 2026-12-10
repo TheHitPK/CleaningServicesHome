@@ -70,9 +70,10 @@ import { serviceTabs } from '../../data/content';
         <div>
           <p class="font-display text-h4 font-bold text-primary">{serviceTabs.footerTitle}</p>
           <p class="mt-1">{serviceTabs.footerText}</p>
-          <p class="mt-1">Call or text <a class="font-bold text-deep" href={tel}>{site.phone.display}</a></p>
+          <p class="mt-1 pointer-fine:hidden">Call or text <a class="font-bold text-deep" href={tel}>{site.phone.display}</a></p>
         </div>
-        <Button href={tel} iconStart="phone">Call Cleaning 4 You</Button>
+        <Button href={tel} iconStart="phone" class="pointer-fine:hidden">Call Cleaning 4 You</Button>
+        <Button href="#quote" icon="arrow-up-right" class="hidden pointer-fine:inline-flex">Request a quote</Button>
       </div>
     </div>
   </div>

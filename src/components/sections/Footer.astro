@@ -15,7 +15,7 @@ const pages = nav.map((item) => ({ label: item.label, href: anchor(item.href, pa
       <div class="grid content-start justify-items-start gap-3">
         <Logo variant="light" href={anchor('#home', path)} />
         <p class="my-2 max-w-[34ch]">{footer.about}</p>
-        <a class={link} href={tel}><Icon name="phone" size={16} class="text-accent" /> {site.phone.display}</a>
+        <a class:list={[link, 'pointer-fine:hidden']} href={tel}><Icon name="phone" size={16} class="text-accent" /> {site.phone.display}</a>
         <a class={link} href={`mailto:${site.email}`}><Icon name="mail" size={16} class="text-accent" /> {site.email}</a>
         <ul class="mt-3 flex gap-3" aria-label="Social media">
           {social.map((s) => (
@@ -47,7 +47,7 @@ const pages = nav.map((item) => ({ label: item.label, href: anchor(item.href, pa
 
     <div class="mt-16 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/12 pt-6 text-[.8125rem]">
       <span>© {new Date().getFullYear()} {site.legalName}. {footer.rights}</span>
-      <span>{footer.callOrText} <a class="font-bold text-accent" href={tel}>{site.phone.display}</a></span>
+      <span class="pointer-fine:hidden">{footer.callOrText} <a class="font-bold text-accent" href={tel}>{site.phone.display}</a></span>
     </div>
   </div>
 </footer>
