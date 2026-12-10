@@ -1,6 +1,6 @@
 // Formularios de cotización: validan con errores en línea y envían la solicitud por email
 // (POST /api/quote → Worker de Cloudflare → site.email; ver worker/index.ts).
-// - Computadora (pointer: fine): solo email. Si falla, se pide llamar al teléfono.
+// - Computadora (pointer: fine): solo email. Si falla, se ofrece escribir al correo (en escritorio no se muestran llamadas).
 // - Celular/tablet (pointer: coarse): email Y, además, abre un borrador SMS con la misma solicitud.
 //   El email sale con `keepalive`, así no se corta aunque el navegador pase a la app de Mensajes.
 // En `npm run dev` no hay Worker: el email falla (en mobile igual se abre el SMS).
@@ -103,13 +103,13 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-sms-form]')
       setStatus(
         touch
           ? `Thank you! Your request was also sent by email. We'll contact you soon.`
-          : `Thank you! Your request was sent. We'll contact you soon. For urgent requests call ${site.phone.display}.`,
+          : `Thank you! Your request was sent. We'll contact you soon.`,
         'info',
       );
     } else if (touch) {
       setStatus(`Please send the text message that just opened. If it didn't open, text or call us at ${site.phone.display}.`, 'info');
     } else {
-      setStatus(`We couldn't send your request. Please try again in a moment or call us at ${site.phone.display}.`, 'error');
+      setStatus(`We couldn't send your request. Please try again in a moment or email us at ${site.email}.`, 'error');
     }
     status?.focus();
   });

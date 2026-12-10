@@ -18,7 +18,7 @@ import reelDeep from '../assets/images/our-work/reels/deep-cleaning-cover.jpg';
 // Videos del cliente (Our Work): Vite los copia a dist/_astro con hash; se descargan solo al reproducir.
 import videoMove from '../assets/videos/our-work/reels/move-out-reel.mp4?url';
 import videoPost from '../assets/videos/our-work/kitchens/island-walkthrough.mp4?url';
-import videoDeep from '../assets/videos/our-work/details/ceiling-fan.mp4?url';
+import videoDeep from '../assets/videos/our-work/reels/deep-cleaning-reel.mp4?url';
 // Our Work: álbum
 import workMove from '../assets/images/services/move-out/kitchen-counters-no-logo.jpg';
 import workPost from '../assets/images/services/post-construction/new-kitchen-no-logo.jpg';
@@ -50,7 +50,7 @@ export const booking = {
   cta: 'Send my request',
   /** En mobile el formulario también abre un SMS, así que el botón lo dice */
   ctaMobile: 'Text my request',
-  note: 'We will reply by phone or text. Your details are only used to answer your request.',
+  note: 'Our team will get back to you shortly. Your details are only used to answer your request.',
 };
 
 // ② About — ref. 02-about.jpg
@@ -300,8 +300,9 @@ export const trust = {
     { icon: 'sparkle', value: `${site.yearsOfExperience} Years`, label: 'of hands-on cleaning experience' },
     { icon: 'map-pin', value: `${serviceAreas.length} Arizona Cities`, label: 'from Phoenix to Casa Grande' },
     { icon: 'check', value: 'Free Quotes', label: 'personalized to your space' },
-    { icon: 'phone', value: 'Call or Text', label: site.phone.display },
-  ] satisfies { icon: IconName; value: string; label: string }[],
+    // touchOnly: en computadora no se muestra nada relacionado con llamadas
+    { icon: 'phone', value: 'Call or Text', label: site.phone.display, touchOnly: true },
+  ] satisfies { icon: IconName; value: string; label: string; touchOnly?: boolean }[],
 };
 
 // Reseñas — hueco reservado hasta tener reseñas reales y autorizadas (no se inventan)
@@ -348,6 +349,8 @@ export const areas = {
   eyebrow: 'Where we work',
   title: 'Proudly serving Arizona communities',
   lead: 'Ask us about cleaning services in your city.',
+  /** Crédito obligatorio del mapa de fondo (captura de Google Maps) */
+  mapCredit: 'Map data © Google',
 };
 
 // Formulario de contacto en 2 columnas
@@ -355,9 +358,10 @@ export const contact = {
   eyebrow: 'Get in touch',
   title: 'Ready for a fresh start?',
   lead: 'Our team will help you with service information and scheduling.',
+  formTitle: 'Get a free quote',
   submit: 'Send my request',
   submitMobile: 'Text my request',
-  note: 'We will reply by phone or text. Your details are only used to answer your request.',
+  note: 'Our team will get back to you shortly. Your details are only used to answer your request.',
 };
 
 /** Errores en línea: causa + cómo corregirlo (ui-ux-pro-max: error-clarity) */

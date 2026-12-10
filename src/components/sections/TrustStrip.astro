@@ -8,9 +8,9 @@ import { trust } from '../../data/content';
   <div class="container-site lg:grid lg:grid-cols-[1fr_var(--booking-w)] lg:gap-12">
     <div>
       <h2 id="trust-title" class="sr-only">{trust.title}</h2>
-      <ul class="grid gap-6 sm:grid-cols-2">
+      <ul class="grid gap-6 sm:grid-cols-2 lg:pointer-fine:grid-cols-3">
         {trust.items.map((t) => (
-          <li class="flex items-center gap-4">
+          <li class:list={['flex items-center gap-4', 'touchOnly' in t && t.touchOnly && 'pointer-fine:hidden']}>
             <span class="grid size-14 shrink-0 place-items-center rounded-full bg-accent-100 text-primary">
               <Icon name={t.icon} size={24} />
             </span>

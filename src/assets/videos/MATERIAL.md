@@ -52,4 +52,5 @@ Videos de la carpeta "Material WhatsApp". Todavía no están conectados a la pá
 
 | Archivo | Original | Notas |
 |---|---|---|
-| `our-work/reels/move-out-reel.mp4` | IMG_1645.MOV (enviado por el cliente, 2026-11-17) | Convertido de HEVC 1080×1920 (30 MB) a H.264 576×1024 (3,3 MB) con ffmpeg: `-vf scale=576:-2 -c:v libx264 -crf 26 -c:a aac -b:a 96k -movflags +faststart` |
+| `our-work/reels/move-out-reel.mp4` | IMG_1645.MOV (enviado por el cliente, 2026-11-17; con música) | Convertido de HEVC 1080×1920 (30 MB) a H.264 576×1024 (3,3 MB) con ffmpeg: `-vf scale=576:-2 -c:v libx264 -crf 26 -c:a aac -b:a 96k -movflags +faststart` |
+| `our-work/reels/deep-cleaning-reel.mp4` | IMG_1710.MOV (reel editado "ready for move-in", 2026-12-10; con música) | Misma conversión (29,6 MB → 2,8 MB). Reemplaza a `details/ceiling-fan.mp4` en Deep Cleaning Results |
